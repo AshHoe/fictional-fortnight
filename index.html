@@ -1211,14 +1211,17 @@ function signIn(msg){if(_authWait)return _authWait;
       google.accounts.id.prompt()};
     if(window.google&&google.accounts)go();else{const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;s.onload=go;document.head.appendChild(s)}});
   return _authWait}
-async function post_(t,a,p){const r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({t,a,p})});return r.json()}
+/* a phone can drop a request (weak signal, app paused, page reloading): retry quietly, never while the page is closing */
+window.__unloading=false;addEventListener('pagehide',()=>{window.__unloading=true});addEventListener('pageshow',()=>{window.__unloading=false});
+async function post_(t,a,p){for(let i=0;;i++){try{const r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({t,a,p})});return await r.json()}
+  catch(e){if(i>=2||window.__unloading)throw e;await new Promise(res=>setTimeout(res,1200*(i+1)));if(document.hidden)await new Promise(res=>{const h=()=>{if(!document.hidden){document.removeEventListener('visibilitychange',h);res()}};document.addEventListener('visibilitychange',h)})}}}
 /* swap a fresh Google sign-in for this device's own long-lived key (skipped quietly if the backend is older) */
 async function remember_(t){if(_rememberTried||/^s1\./.test(t))return t;_rememberTried=true;
   try{const dev=/iPhone|iPad/.test(navigator.userAgent)?'iPhone/iPad':/Android/.test(navigator.userAgent)?'Android':/Mac/.test(navigator.userAgent)?'Mac':'Browser';
     const j=await post_(t,'startSession',{dev});if(j.ok&&j.data&&j.data.key){AUTH.keep(j.data);return j.data.key}}catch(e){}
   return t}
 window.__inflight=0;
-async function api(a,p){if(a!=='all'){window.__inflight++;try{return await api_(a,p)}finally{window.__inflight--}}return api_(a,p)}
+async function api(a,p){window.__inflight++;try{return await api_(a,p)}finally{window.__inflight--}}
 async function api_(a,p){let t=AUTH.get()||await signIn();
   for(let k=0;k<2;k++){t=await remember_(t);const j=await post_(t,a,p);if(j.ok)return j.data;
     if(/^auth:/.test(j.error)&&k===0){AUTH.clear();t=await signIn(/allowed/.test(j.error)?'That Google account isn\u2019t allowed. Sign in with the account that owns the Finance Database.':'Please sign in again.');continue}
