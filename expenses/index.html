@@ -328,7 +328,7 @@ textarea{width:100%;height:140px;margin-top:12px;font:12px/1.4 ui-monospace,mono
 <button data-go="cats"><span class="tile" style="background:var(--pink)" id="mListI"></span>Categories<em id="mCatN"></em></button>
 <button data-go="wals"><span class="tile" style="background:var(--olive)" id="mWalI"></span>Wallets<em id="mWalN"></em></button>
 <button id="mCsv"><span class="tile" style="background:var(--must)" id="mCsvI"></span>Copy this month as CSV</button>
-<button id="mRefresh" onclick="location.reload()"><span class="tile" style="background:var(--blue)" id="mRefI"></span>Refresh</button>
+<button id="mRefresh" onclick="hardRefresh(this)"><span class="tile" style="background:var(--blue)" id="mRefI"></span><span>Refresh from the Sheet<small id="syncLine" style="display:block;font-size:12px;color:var(--mute);font-weight:400;margin-top:2px"></small></span></button>
 <button id="mSheet"><span class="tile" style="background:var(--olive)" id="mSheetI"></span>Open the Google Sheet</button>
 <button id="mOut" onclick="signOut()"><span class="tile" style="background:var(--must)" id="mOutI"></span>Sign out on this device</button>
 <button id="mOutAll" onclick="signOutAll()"><span class="tile" style="background:var(--must)" id="mOutAllI"></span>Sign out all devices</button>
@@ -901,19 +901,31 @@ async function signOutAll(){if(!confirm('Sign out on every device? You\u2019ll n
    else{const i=ex.findIndex(e=>e[7]===x.id),old=i>-1?ex[i]:null,row=[x.date,-Math.abs(Math.round(x.amount*100)/100),String(x.labels||'').split(',').map(t=>t.trim().toLowerCase()).filter(Boolean).join(','),x.category,x.wallet||'',x.note||'',old?old[6]:(x.source||'app'),x.id,x.refunded||0];
      if(i>-1)ex[i]=row;else ex.push(row)}
    c3.R.expenses=ex;save(c3)}catch(e){}};
+ window.__hardRefresh=async()=>{const fresh=await api('all',{from:CUT});syncOK();let full=fresh;
+   if(fresh.from){const o=await api('all',{only:'older',before:CUT});full={...fresh,expenses:o.expenses.concat(fresh.expenses)}}
+   save({R:full,olderAt:Date.now()})};
  let c=load();
  if(c&&c.R){start(c.R);
-  try{const fresh=await api('all',{from:CUT});
+  try{const fresh=await api('all',{from:CUT});syncOK();
    const full=fresh.from?merge(c.R.expenses.filter(e=>e[0]<CUT),fresh):fresh;
    const stale=Date.now()-(c.olderAt||0)>864e5&&fresh.from;
    if(sig(full)!==sig(c.R)){save({R:full,olderAt:c.olderAt||0});applyFresh()}
    if(stale){const o=await api('all',{only:'older',before:CUT});const f2={...full,expenses:o.expenses.concat(full.expenses.filter(e=>e[0]>=CUT))};save({R:f2,olderAt:Date.now()});if(sig(f2)!==sig(full))applyFresh()}
-  }catch(e){if(!/^auth:/.test(e.message))console.warn(e)}
+  }catch(e){syncErr(e);if(!/^auth:/.test(e.message))console.warn(e)}
   return}
- try{const fresh=await api('all',{from:CUT});start(fresh);
+ try{const fresh=await api('all',{from:CUT});syncOK();start(fresh);
   if(fresh.from){const o=await api('all',{only:'older',before:CUT});window.__addOlder&&window.__addOlder(o.expenses);save({R:{...fresh,expenses:o.expenses.concat(fresh.expenses)},olderAt:Date.now()})}else save({R:fresh,olderAt:Date.now()})}
  catch(e){const l=document.getElementById('loading');if(l)l.innerHTML='<div><b>Couldn\u2019t load your data</b><p>'+String(e.message).replace(/</g,'&lt;')+'</p><button onclick="location.reload()">Try again</button></div>'}
 })();
+/* sync status: when the app last got fresh data from the Sheet, or why it couldn't */
+function syncOK(){try{localStorage.setItem('fin-exp-sync',JSON.stringify({t:Date.now()}))}catch(e){}syncShow()}
+function syncErr(e){try{const o=JSON.parse(localStorage.getItem('fin-exp-sync')||'{}');o.err=String(e&&e.message||e).slice(0,140);o.et=Date.now();localStorage.setItem('fin-exp-sync',JSON.stringify(o))}catch(x){}syncShow();if(!/^auth:/.test(String(e&&e.message))&&!document.getElementById('upd')){const b=document.createElement('button');b.id='upd';b.textContent='Couldn\u2019t sync \u00b7 Retry';b.onclick=()=>hardRefresh();document.body.appendChild(b)}}
+function syncShow(){const el=document.getElementById('syncLine');if(!el)return;let o={};try{o=JSON.parse(localStorage.getItem('fin-exp-sync')||'{}')}catch(e){}
+ const t=x=>{const d=new Date(x),n=new Date();return (d.toDateString()===n.toDateString()?'today ':d.getDate()+' '+d.toLocaleString('en',{month:'short'})+' ')+d.toLocaleTimeString('en',{hour:'numeric',minute:'2-digit'})};
+ if(o.err&&(!o.t||o.et>o.t)){el.style.color='var(--over,#b04a63)';el.textContent='Couldn\u2019t sync '+t(o.et)+' \u00b7 '+o.err}else{el.style.color='';el.textContent=o.t?'Last synced '+t(o.t):'Not synced yet'}}
+async function hardRefresh(btn){const el=document.getElementById('syncLine');if(el){el.style.color='';el.textContent='Getting the latest from the Sheet\u2026'}
+ try{await window.__hardRefresh();try{sessionStorage.setItem('fin-view',typeof view!=='undefined'?view:'')}catch(e){}location.reload()}catch(e){syncErr(e);alert('Couldn\u2019t reach the Sheet: '+(e&&e.message||e)+'\n\nCheck your connection and try again.')}}
+setInterval(syncShow,30000);setTimeout(syncShow,500);
 /* new data from the Sheet: reload quietly (it opens from the fresh phone copy in a blink), unless you're in the middle of something */
 function busy_(){const a=document.activeElement;return window.__inflight>0||!!document.querySelector('.sheet.on,.pick.on,#gate.on')||(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))}
 function applyFresh(){let last=0;try{last=+sessionStorage.getItem('fin-qr')||0}catch(e){}if(Date.now()-last<15000){showBar();return}
