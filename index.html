@@ -362,8 +362,8 @@ table.gmtb{border-collapse:separate;border-spacing:0;width:100%;font-variant-num
 .spkv{display:flex;gap:22px;flex-wrap:wrap}.spkv div{font-size:12.5px;color:var(--mute)}.spkv b{display:block;font-size:16px;color:var(--ink);font-weight:600;margin-top:2px}
 .spkv i,.spbrk i,.spk{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 .spbar{position:relative;display:flex;height:10px;border-radius:6px;background:var(--soft);gap:2px}.spbar.big{height:14px;border-radius:8px}
-.spbar i{display:block;height:100%}.spbar i:first-of-type{border-radius:6px 0 0 6px}
-i.s{background:var(--exp)}i.r{background:var(--inc)}i.p{background:var(--ess)}i.m{background:repeating-linear-gradient(135deg,var(--ess) 0 3px,color-mix(in srgb,var(--ess) 30%,transparent) 3px 6px)}
+.spbar i{display:block;height:100%}.spbar i:first-of-type{border-top-left-radius:inherit;border-bottom-left-radius:inherit}.spbar.full i:last-of-type{border-top-right-radius:inherit;border-bottom-right-radius:inherit}
+:root{--spg:#bdbdb6}:root[data-theme=dark]{--spg:#6b6c70}i.s{background:var(--spg)}i.r{background:var(--inc)}i.p{background:var(--ess)}i.m{background:repeating-linear-gradient(135deg,var(--ess) 0 3px,color-mix(in srgb,var(--ess) 30%,transparent) 3px 6px)}
 .spbm{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink);opacity:.55;border-radius:1px;z-index:1}
 .spmeta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--mute);margin-top:12px}.spmeta .sel select{height:30px;font-size:12.5px}
 .sp1{flex:1}.spok{color:var(--dgreen)}.spov{color:var(--over);font-weight:600}
@@ -378,7 +378,7 @@ i.s{background:var(--exp)}i.r{background:var(--inc)}i.p{background:var(--ess)}i.
 .sptx small{display:block;color:var(--mute);font-size:12px}.spam{text-align:right}
 .spin{height:30px;border:1px solid transparent;border-radius:8px;background:transparent;padding:0 8px;min-width:0;width:100%;font:inherit;color:inherit}.spin:hover{border-color:var(--line)}.spin:focus{border-color:var(--line);background:var(--field);outline:0}
 .spit.dn input{text-decoration:line-through;color:var(--mute)}
-.sptag{font-size:11px;padding:3px 8px;border-radius:999px;text-align:center;font-weight:600;justify-self:start}.sptag.r{background:color-mix(in srgb,var(--inc) 25%,transparent)}.sptag.s{background:color-mix(in srgb,var(--exp) 25%,transparent)}
+.sptag{font-size:11px;padding:3px 8px;border-radius:999px;text-align:center;font-weight:600;justify-self:start}.sptag.r{background:color-mix(in srgb,var(--inc) 25%,transparent)}.sptag.s{background:color-mix(in srgb,var(--spg) 45%,transparent)}
 .spsw{display:inline-flex;background:var(--chip);border-radius:999px;padding:2px;gap:2px;justify-self:start}.spsw button{height:24px;padding:0 9px;border-radius:999px;font-size:11.5px;font-weight:600;color:var(--mute)}
 .spsw .ck{width:24px;padding:0;color:var(--faint);font-size:12px}.spsw .ck.on{background:var(--dgreen);color:#fff}.spsw .p.on{background:color-mix(in srgb,var(--ess) 35%,var(--card));color:var(--ink)}
 .spsw .m.on{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--ess) 40%,var(--card)) 0 4px,var(--card) 4px 8px);color:var(--ink)}.spit.dn .spsw button:not(.ck){opacity:.4}
@@ -1233,7 +1233,8 @@ function spModel(){const m=SPM,items=SP.items[m]||[],B=spBud(m).b,past=spPast();
   const fixed=SPFIXG.includes(g)||(!its.length&&rec.length>0&&rec.reduce((a,x)=>a+x.a,0)>=b*.9);
   return{c,g,its,s,r,p,m:mb,b,plan,left:Math.round(b-plan),rec,sl:spentL[c]||[],fixed}})}
 function spBar(x){const sc=Math.max(x.b,x.s+x.r+x.p+x.m,1),W=v=>Math.max(0,v)/sc*100;
- return `<div class="spbar">${x.b&&x.plan>x.b?`<span class="spbm" style="left:${W(x.b)}%"></span>`:''}${x.s?`<i class="s" style="width:${W(x.s)}%"></i>`:''}${x.r?`<i class="r" style="width:${W(x.r)}%"></i>`:''}${x.p?`<i class="p" style="width:${W(x.p)}%"></i>`:''}${SPMB&&x.m?`<i class="m" style="width:${W(x.m)}%"></i>`:''}</div>`}
+ const full=x.s+x.r+x.p+(SPMB?x.m:0)>=sc-0.5;
+ return `<div class="spbar${full?' full':''}">${x.b&&x.plan>x.b?`<span class="spbm" style="left:${W(x.b)}%"></span>`:''}${x.s?`<i class="s" style="width:${W(x.s)}%"></i>`:''}${x.r?`<i class="r" style="width:${W(x.r)}%"></i>`:''}${x.p?`<i class="p" style="width:${W(x.p)}%"></i>`:''}${SPMB&&x.m?`<i class="m" style="width:${W(x.m)}%"></i>`:''}</div>`}
 function spCat(x){const o=SPOPEN.has(x.c),ro=spPast(),n=x.its.filter(i=>!i.done).length;
  const st=x.b?(x.left>=0?`<span class="spok">${rm(x.left)} free</span>`:`<span class="spov">Over ${rm(-x.left)}</span>`):(x.plan?'no budget':'');
  let h=`<div class="spcat${o?' open':''}"><div class="sprow" data-spc="${esc(x.c)}"><span class="spchev">${o?'▾':'▸'}</span><div><b>${esc(x.c)}</b><small>${n&&!ro?n+' item'+(n>1?'s':'')+' to buy':'&nbsp;'}</small></div>${spBar(x)}<div class="spnum"><b>${rm(x.plan)}</b> of ${rm(x.b)}${st?' · '+st:''}${x.s&&x.plan>x.s?`<small>${rm(x.s)} spent + ${rm(x.plan-x.s)} to come</small>`:''}</div></div>`;
@@ -1259,7 +1260,7 @@ function pagePlan(){if(!SP.loaded&&!SPLOADING)setTimeout(spLoad,0);
  return `<div class="card spsum"><div class="spsumt"><div class="spbig"><small>${past?'Spent in':'Expected for'} ${mLabel(SPM)}${!past&&SPMB&&tm?' · incl. maybes':''}</small><b>${BIG(plan)}</b><em>of ${rm(tb)} budget</em></div>
    <div class="spkv">${started?lg('s','Spent',ts):''}${past?'':lg('r','Recurring due',tr)+lg('p','Still to buy',tp)+lg('m','Maybe',tm)}<div>${left>=0?'Still free':'Over budget'}<b class="${left>=0?'spok':'spov'}">${rm(Math.abs(left))}</b></div></div>
    <span class="sp1"></span>${past?'':`<button class="sptog${SPMB?' on':''}" data-spmbt="1"><span></span>Count maybes</button>`}</div>
-   <div class="spbar big">${plan>tb&&tb?`<span class="spbm" style="left:${W(tb)}%"></span>`:''}<i class="s" style="width:${W(ts)}%"></i><i class="r" style="width:${W(tr)}%"></i><i class="p" style="width:${W(tp)}%"></i>${SPMB?`<i class="m" style="width:${W(tm)}%"></i>`:''}</div>
+   <div class="spbar big${ts+tr+tp+(SPMB?tm:0)>=sc-0.5?' full':''}">${plan>tb&&tb?`<span class="spbm" style="left:${W(tb)}%"></span>`:''}<i class="s" style="width:${W(ts)}%"></i><i class="r" style="width:${W(tr)}%"></i><i class="p" style="width:${W(tp)}%"></i>${SPMB?`<i class="m" style="width:${W(tm)}%"></i>`:''}</div>
    <div class="spmeta">${past?`<span>${mLabel(SPM)} is over · view only</span>`:`<span>Budgets: ${bi.src===SPM?'from '+mLabel(SPM):`copied from ${mLabel(bi.src)} (${mLabel(SPM)} isn’t set yet)`}</span>${bms.length?`<label>Load from <span class="sel"><select id="spSrc">${bms.map(m=>`<option value="${m}"${m===bi.src?' selected':''}>${mLabel(m)}</option>`).join('')}</select></span></label>`:''}`}<span class="sp1"></span><span id="spSt">${spStatTxt()}</span></div></div>
   <div class="spgrid"><div class="card"><h2>By category</h2><p class="spsub">Expected = spent + recurring still due + what you still plan to buy · <i class="spk s"></i>spent <i class="spk r"></i>recurring due <i class="spk p"></i>to buy · striped = maybe</p>${cats}</div>
    <div><div class="card"><h2>Heads-up</h2><p class="spsub">Over budget, and where there’s still room</p>${heads||'<p class="spsub">Everything fits.</p>'}</div>
