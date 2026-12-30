@@ -354,6 +354,45 @@ table.gmtb{border-collapse:separate;border-spacing:0;width:100%;font-variant-num
 .gmtb tfoot td{font-size:13px;height:36px}.gmtb tfoot tr:nth-child(1) td{border-top:2px solid var(--ink);font-weight:600;color:var(--ink);height:42px}.gmtb tfoot tr:nth-child(2) td{color:var(--mute)}.gmtb tfoot tr:nth-child(3) td{font-size:12.5px}.gmtb tfoot td:first-child{font-weight:500;color:var(--mute)}.gmtb tfoot tr:nth-child(1) td:first-child{color:var(--ink);font-weight:600}
 .gmtb .share{display:block;height:4px;border-radius:2px;background:var(--grid2);margin-top:4px;overflow:hidden}.gmtb .share i{display:block;height:100%;background:var(--exp);border-radius:2px}
 .gmtb td.go,.yv td.m,.yv td.t{cursor:pointer}.gmtb td.go:hover,.yv td.m:hover,.yv td.t:hover{text-decoration:underline;text-decoration-color:var(--faint);text-underline-offset:3px}
+
+/* Spend Plan (beta) */
+.spgrid{display:grid;grid-template-columns:1fr 320px;gap:14px;align-items:start;margin-top:14px}.spgrid>div>.card+.card{margin-top:14px}
+.spsum .spsumt{display:flex;align-items:flex-end;gap:26px;flex-wrap:wrap;margin-bottom:14px}
+.spbig small{display:block;color:var(--mute);font-size:12.5px;margin-bottom:4px}.spbig b{font-size:30px;font-weight:700;letter-spacing:-.02em}.spbig b small{display:inline;font-size:16px;margin:0 3px 0 0;color:var(--ink)}.spbig em{font-style:normal;color:var(--mute);font-size:14px;margin-left:6px}
+.spkv{display:flex;gap:22px;flex-wrap:wrap}.spkv div{font-size:12.5px;color:var(--mute)}.spkv b{display:block;font-size:16px;color:var(--ink);font-weight:600;margin-top:2px}
+.spkv i,.spbrk i,.spk{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.spbar{position:relative;display:flex;height:10px;border-radius:6px;background:var(--soft);gap:2px}.spbar.big{height:14px;border-radius:8px}
+.spbar i{display:block;height:100%}.spbar i:first-of-type{border-radius:6px 0 0 6px}
+i.s{background:var(--exp)}i.r{background:var(--inc)}i.p{background:var(--ess)}i.m{background:repeating-linear-gradient(135deg,var(--ess) 0 3px,color-mix(in srgb,var(--ess) 30%,transparent) 3px 6px)}
+.spbm{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink);opacity:.55;border-radius:1px;z-index:1}
+.spmeta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--mute);margin-top:12px}.spmeta .sel select{height:30px;font-size:12.5px}
+.sp1{flex:1}.spok{color:var(--dgreen)}.spov{color:var(--over);font-weight:600}
+.sptog{background:transparent;display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--ink2)}.sptog span{width:34px;height:20px;border-radius:999px;background:var(--chipa);position:relative;transition:.15s}.sptog span::after{content:"";position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.15s}.sptog.on span{background:var(--ess)}.sptog.on span::after{left:16px}
+.spsub{color:var(--mute);font-size:12.5px;margin:2px 0 12px}
+.spgrp{font-size:11.5px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em;margin:14px 4px 6px}
+.sprow{display:grid;grid-template-columns:20px 170px 1fr 240px;gap:12px;align-items:center;padding:10px 8px;border-radius:12px;cursor:pointer}.sprow:hover,.spcat.open .sprow{background:var(--hov)}
+.sprow b{font-weight:600}.sprow small{display:block;color:var(--mute);font-size:12px;margin-top:1px}.spchev{color:var(--mute);font-size:12px}
+.spnum{text-align:right;font-size:13px;color:var(--mute)}.spnum b{color:var(--ink);font-size:14px}
+.spits{padding:4px 8px 12px 40px}.spbrk{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin:2px 0 6px}.spbrk b{color:var(--ink)}
+.spit{display:grid;grid-template-columns:150px 1fr 110px 28px;gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid var(--grid2);font-size:13.5px}
+.sptx small{display:block;color:var(--mute);font-size:12px}.spam{text-align:right}
+.spin{height:30px;border:1px solid transparent;border-radius:8px;background:transparent;padding:0 8px;min-width:0;width:100%;font:inherit;color:inherit}.spin:hover{border-color:var(--line)}.spin:focus{border-color:var(--line);background:var(--field);outline:0}
+.spit.dn input{text-decoration:line-through;color:var(--mute)}
+.sptag{font-size:11px;padding:3px 8px;border-radius:999px;text-align:center;font-weight:600;justify-self:start}.sptag.r{background:color-mix(in srgb,var(--inc) 25%,transparent)}.sptag.s{background:color-mix(in srgb,var(--exp) 25%,transparent)}
+.spsw{display:inline-flex;background:var(--chip);border-radius:999px;padding:2px;gap:2px;justify-self:start}.spsw button{height:24px;padding:0 9px;border-radius:999px;font-size:11.5px;font-weight:600;color:var(--mute)}
+.spsw .ck{width:24px;padding:0;color:var(--faint);font-size:12px}.spsw .ck.on{background:var(--dgreen);color:#fff}.spsw .p.on{background:color-mix(in srgb,var(--ess) 35%,var(--card));color:var(--ink)}
+.spsw .m.on{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--ess) 40%,var(--card)) 0 4px,var(--card) 4px 8px);color:var(--ink)}.spit.dn .spsw button:not(.ck){opacity:.4}
+.spsw button,.spx,.spadd,.spchips button,.spsec,.sptog,.splnk{border:0;font:inherit;cursor:pointer}.spsw button{background:transparent}.spx{background:transparent;width:26px;height:26px;border-radius:7px;color:var(--mute)}.spx:hover{background:var(--chip);color:var(--over)}
+.spfoot{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mute);margin-top:8px}.spadd{height:32px;padding:0 12px;border-radius:9px;background:var(--chip);font-size:13px;font-weight:600}.spadd:hover{background:var(--chiph)}
+.spbud{width:90px!important;text-align:right;border-color:var(--line)!important;background:var(--field)!important}
+.spchips{display:flex;flex-wrap:wrap;gap:6px;padding:4px 8px}.spchips button{height:30px;padding:0 12px;border-radius:999px;background:var(--chip);font-size:12.5px}.spchips button:hover{background:var(--chiph)}
+.spsec{display:flex;align-items:center;gap:8px;width:100%;margin:16px 0 4px;padding:10px 8px;border-radius:12px;background:var(--soft);font-size:13px;text-align:left}.spsec span{margin-left:auto;color:var(--mute)}
+.sphu{display:flex;align-items:center;gap:8px;border-radius:12px;padding:10px 12px;font-size:13px;margin-bottom:8px}.sphu small{margin-left:auto;color:var(--mute)}
+.sphu.w{background:color-mix(in srgb,var(--exp) 14%,transparent)}.sphu.g{background:color-mix(in srgb,var(--pgreen) 35%,transparent)}
+.sptop{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:4px 0}.sptop small{color:var(--mute)}
+.splnk{background:transparent;padding:0;color:var(--ink);text-decoration:underline;font-size:12.5px}
+.navbeta{margin-left:auto;font-size:9.5px;font-weight:700;letter-spacing:.05em;padding:1px 6px;border-radius:999px;background:color-mix(in srgb,var(--ess) 45%,transparent);color:inherit}
+@media(max-width:980px){.spgrid{grid-template-columns:1fr}.sprow{grid-template-columns:20px 1fr 150px}.sprow .spbar{grid-column:2/4;order:4}.spit{grid-template-columns:120px 1fr 90px 28px}}
 </style>
 </head>
 <body class="hide">
@@ -361,7 +400,7 @@ table.gmtb{border-collapse:separate;border-spacing:0;width:100%;font-variant-num
   <aside class="sb" id="sb">
     <div class="brand"><i>A</i>Ash · Finance</div>
     <nav class="nav" id="nav"></nav>
-    <div class="sbfoot"><a href="/expenses/" class="sbl">Open expense app</a><br><button class="sbl" onclick="openSheet()">Open the Sheet</button> · <button class="sbl" onclick="signOut()">Sign out</button><br><button class="sbl" onclick="signOutAll()">Sign out all devices</button></div>
+    <div class="sbfoot"><button class="sbl" onclick="hardRefresh()">Refresh from the Sheet</button><br><span id="syncLine" style="font-size:11.5px;opacity:.8"></span><br><a href="/expenses/" class="sbl">Open expense app</a><br><button class="sbl" onclick="openSheet()">Open the Sheet</button> · <button class="sbl" onclick="signOut()">Sign out</button><br><button class="sbl" onclick="signOutAll()">Sign out all devices</button></div>
   </aside>
   <main>
     <div class="top">
@@ -419,6 +458,7 @@ function hideTip(){tip.style.opacity=0}
 function openSheet(){window.open(D.sheetUrl,'_blank','noopener')}
 function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(()=>el.classList.remove('on'),2200)}
 const ICON={
+ plan:'<path d="M4 6h10M4 12h8M4 18h5"/><path d="M16.5 13.5l3 3-5.5 5.5h-3v-3z"/>',
  dash:'<path d="M3 13h8V3H3zM13 21h8V11h-8zM3 21h8v-6H3zM13 9h8V3h-8z"/>',
  review:'<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/>',
  budget:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>',
@@ -427,11 +467,11 @@ const ICON={
  nw:'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
  cmp:'<path d="M7 20V10M12 20V4M17 20v-7"/>',
  set:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'};
-const PAGES=[['sec','Overview'],['dash','Dashboard'],['review','Monthly Overview'],['nw','Net Worth'],['sec','Plan'],['budget','Budgets'],['income','Income'],['sec','Explore'],['tx','Transactions'],['cmp','Compare'],['sec','Setup'],['set','Settings']];
+const PAGES=[['sec','Overview'],['dash','Dashboard'],['review','Monthly Overview'],['nw','Net Worth'],['sec','Plan'],['budget','Budgets'],['plan','Spend Plan'],['income','Income'],['sec','Explore'],['tx','Transactions'],['cmp','Compare'],['sec','Setup'],['set','Settings']];
 function nav(){
   const todo=(!hasInc(state.reviewMonth)?1:0)+(!hasBud(nextM(state.reviewMonth))?1:0);
   document.getElementById('nav').innerHTML=PAGES.map(([k,l])=>k==='sec'?`<div class="sec">${l}</div>`:
-   `<button class="${state.page===k?'on':''}" onclick="go('${k}')"><svg viewBox="0 0 24 24">${ICON[k]}</svg>${l}${k==='review'&&todo?`<span class="badge">${todo}</span>`:''}</button>`).join('');
+   `<button class="${state.page===k?'on':''}" onclick="go('${k}')"><svg viewBox="0 0 24 24">${ICON[k]}</svg>${l}${k==='review'&&todo?`<span class="badge">${todo}</span>`:''}${k==='plan'?'<span class="navbeta">BETA</span>':''}</button>`).join('');
 }
 window.addEventListener('scroll',()=>{const tp=document.querySelector('.top');if(!tp)return;const on=tp.classList.contains('stuck');if(!on&&scrollY>110)tp.classList.add('stuck');else if(on&&scrollY<16)tp.classList.remove('stuck')},{passive:true});
 function go(p){state.page=p;document.getElementById('sb').classList.remove('open');render();window.scrollTo(0,0)}
@@ -1154,6 +1194,99 @@ function pageSet(){
    ${card('Data','Finance Database (Google Sheet)','<div style="color:var(--mute);font-size:13px;line-height:1.6">Expenses, Income, Budgets, Categories, Wallets, Recurring.<br>The expense app and this site both read and write the same Sheet.</div>')}
    </div></div>`;
 }
+/* ---------- Spend Plan (beta): sketch a month's spending; plans live in the "Finance Sketches" spreadsheet ---------- */
+const SPFIXG=['Housing','Insurance'];
+let SPM=CUR,SPMB=true,SPOPEN=new Set(),SPFIX=false,SPFOCUS=null,SPSTAT='',SPLOADING=false;
+let SP=(()=>{try{return JSON.parse(localStorage.getItem('fin-plan-cache')||'null')}catch(e){return null}})()||{items:{},bud:{},src:{},dirty:{},loaded:false,nid:1};
+SP.dirty=SP.dirty||{};
+const spMonths=()=>{const a=[prevM(prevM(CUR)),prevM(CUR),CUR];let m=CUR;for(let i=0;i<3;i++){m=nextM(m);a.push(m)}return a};
+const spPast=()=>SPM<CUR;
+const spSaveLocal=()=>{try{localStorage.setItem('fin-plan-cache',JSON.stringify(SP))}catch(e){}};
+const spId=()=>'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+async function spLoad(){if(SPLOADING)return;SPLOADING=true;
+ try{const R=await api('plans',{});const items={},bud={},src={};
+  R.items.forEach(([m,id,c,t,a,mb,dn])=>(items[m]=items[m]||[]).push({id,cat:c,t,a,maybe:mb,done:dn}));
+  R.bud.forEach(([m,c,a,s])=>{(bud[m]=bud[m]||{})[c]=a;if(s)src[m]=s});
+  Object.keys(SP.dirty).forEach(m=>{items[m]=SP.items[m]||[];if(SP.bud[m])bud[m]=SP.bud[m];if(SP.src[m])src[m]=SP.src[m]});
+  SP={items,bud,src,dirty:SP.dirty,loaded:true};spSaveLocal();SPSTAT=Object.keys(SP.dirty).length?'saving':'';
+  Object.keys(SP.dirty).forEach(spQueue);
+ }catch(e){SPSTAT='err:'+e.message}
+ SPLOADING=false;if(state.page==='plan')render()}
+const spTimers={};
+function spQueue(m){SP.dirty[m]=1;spSaveLocal();SPSTAT='saving';clearTimeout(spTimers[m]);spTimers[m]=setTimeout(()=>spPush(m),1200);spStatus()}
+async function spPush(m){try{await api('savePlanMonth',{month:m,items:SP.items[m]||[],bud:SP.bud[m]||{},src:SP.src[m]||''});delete SP.dirty[m];spSaveLocal();SPSTAT=Object.keys(SP.dirty).length?'saving':'saved'}catch(e){SPSTAT='err:'+e.message}spStatus()}
+function spRetry(){if(!SP.loaded)return spLoad();Object.keys(SP.dirty).forEach(m=>spPush(m))}
+function spStatTxt(){if(SPSTAT==='saving')return 'Saving…';if(SPSTAT.startsWith('err:'))return `<span style="color:var(--over)">Couldn’t ${SP.loaded?'save':'load'} · ${esc(SPSTAT.slice(4))}</span> <button class="splnk" onclick="spRetry()">Retry</button>`;return SP.loaded?'Saved in Finance Sketches':'Loading your plans…'}
+function spStatus(){const el=document.getElementById('spSt');if(el)el.innerHTML=spStatTxt()}
+/* budgets: past months use the real ones; this month and ahead use your sketch copy, starting from the Sheet */
+function spBudFrom(m){const v=budOf(m),o={};D.cats.forEach((c,i)=>{if(v[i])o[c[0]]=v[i]});return o}
+function spNearest(m){let x=m;for(let i=0;i<24;i++){if(hasBud(x))return x;x=prevM(x)}return null}
+function spBud(m){if(m<CUR)return{b:spBudFrom(m),src:m};
+ if(SP.bud[m])return{b:SP.bud[m],src:SP.src[m]||m};const s=hasBud(m)?m:spNearest(m);return{b:s?spBudFrom(s):{},src:s||m}}
+function spEnsureBud(m){if(!SP.bud[m]){const x=spBud(m);SP.bud[m]={...x.b};SP.src[m]=x.src}}
+function spModel(){const m=SPM,items=SP.items[m]||[],B=spBud(m).b,past=spPast();
+ const spent={},spentL={};D.tx.forEach(t=>{if(!t[0].startsWith(m))return;const c=D.cats[t[3]][0];spent[c]=(spent[c]||0)+t[1];(spentL[c]=spentL[c]||[]).push(t)});
+ const recL={};(D.rec||[]).forEach(r=>{const paid=past||D.tx.some(t=>t[6]==='rec-'+r[0]+'-'+m);const dim=new Date(+m.slice(0,4),+m.slice(5),0).getDate();(recL[r[3]]=recL[r[3]]||[]).push({t:r[1]||r[3],a:r[2],day:Math.min(r[5]||1,dim),w:r[4],paid})});
+ return D.cats.filter(c=>!c[3]||spent[c[0]]||items.some(i=>i.cat===c[0])).map(([c,g])=>{const its=items.filter(i=>i.cat===c),s=Math.round((spent[c]||0)*100)/100,rec=recL[c]||[],r=rec.filter(x=>!x.paid).reduce((a,x)=>a+x.a,0);
+  const live=its.filter(i=>!i.done),p=live.filter(i=>!i.maybe).reduce((a,i)=>a+(+i.a||0),0),mb=live.filter(i=>i.maybe).reduce((a,i)=>a+(+i.a||0),0),b=B[c]||0;
+  const plan=s+r+p+(SPMB?mb:0);
+  const fixed=SPFIXG.includes(g)||(!its.length&&rec.length>0&&rec.reduce((a,x)=>a+x.a,0)>=b*.9);
+  return{c,g,its,s,r,p,m:mb,b,plan,left:Math.round(b-plan),rec,sl:spentL[c]||[],fixed}})}
+function spBar(x){const sc=Math.max(x.b,x.s+x.r+x.p+x.m,1),W=v=>Math.max(0,v)/sc*100;
+ return `<div class="spbar">${x.b&&x.plan>x.b?`<span class="spbm" style="left:${W(x.b)}%"></span>`:''}${x.s?`<i class="s" style="width:${W(x.s)}%"></i>`:''}${x.r?`<i class="r" style="width:${W(x.r)}%"></i>`:''}${x.p?`<i class="p" style="width:${W(x.p)}%"></i>`:''}${SPMB&&x.m?`<i class="m" style="width:${W(x.m)}%"></i>`:''}</div>`}
+function spCat(x){const o=SPOPEN.has(x.c),ro=spPast(),n=x.its.filter(i=>!i.done).length;
+ const st=x.b?(x.left>=0?`<span class="spok">${rm(x.left)} free</span>`:`<span class="spov">Over ${rm(-x.left)}</span>`):(x.plan?'no budget':'');
+ let h=`<div class="spcat${o?' open':''}"><div class="sprow" data-spc="${esc(x.c)}"><span class="spchev">${o?'▾':'▸'}</span><div><b>${esc(x.c)}</b><small>${n&&!ro?n+' item'+(n>1?'s':'')+' to buy':'&nbsp;'}</small></div>${spBar(x)}<div class="spnum"><b>${rm(x.plan)}</b> of ${rm(x.b)}${st?' · '+st:''}${x.s&&x.plan>x.s?`<small>${rm(x.s)} spent + ${rm(x.plan-x.s)} to come</small>`:''}</div></div>`;
+ if(o){h+=`<div class="spits"><div class="spbrk">${x.s?`<span><i class="s"></i>Spent ${rm(x.s)}</span>`:''}${x.r?`<span><i class="r"></i>Recurring due ${rm(x.r)}</span>`:''}${ro?'':`<span><i class="p"></i>Still to buy ${rm(x.p)}</span>`}${x.m?`<span><i class="m"></i>Maybe ${rm(x.m)}</span>`:''}<span style="margin-left:auto"><b>= ${rm(x.plan)}</b> ${ro?'spent':'expected'}</span></div>`;
+  if(!ro)x.rec.forEach(r=>h+=`<div class="spit"${r.paid?' style="opacity:.5"':''}><span class="sptag r">${r.paid?'Paid':'Recurring'}</span><span class="sptx">${esc(r.t)}<small>${r.paid?'Already in Spent':'Due on the '+r.day}${r.w?' · '+esc(r.w):''}</small></span><span class="spam">${rm(r.a,2)}</span><span></span></div>`);
+  x.its.forEach(i=>h+=`<div class="spit${i.done?' dn':''}"><span class="spsw"><button class="ck${i.done?' on':''}" data-spdn="${i.id}" title="${i.done?'Bought, counted in Spent. Tap to undo':'Tick when bought'}" aria-label="Bought"${ro?' disabled':''}>✓</button><button class="p${i.maybe?'':' on'}" data-spmb="${i.id}|0"${ro?' disabled':''}>Planned</button><button class="m${i.maybe?' on':''}" data-spmb="${i.id}|1"${ro?' disabled':''}>Maybe</button></span><span class="sptx"><input class="spin" value="${esc(i.t)}" placeholder="What and where" data-spe="${i.id}" data-spf="t" aria-label="What"${ro?' disabled':''}></span>${HIDE?`<span class="spam">${MASK}</span>`:`<input class="spin spam" value="${i.a===''?'':i.a}" placeholder="0" inputmode="decimal" data-spe="${i.id}" data-spf="a" aria-label="Amount"${ro?' disabled':''}>`}${ro?'<span></span>':`<button class="spx" data-spdel="${i.id}" aria-label="Remove">✕</button>`}</div>`);
+  if(x.sl.length){const sm=x.sl.reduce((a,t)=>a+t[1],0);h+=`<div class="spit"><span class="sptag s">Spent</span><span class="sptx">${x.sl.length} real expense${x.sl.length>1?'s':''} this month<small>${esc(x.sl.slice(0,3).map(t=>t[2]||x.c).join(', '))}${x.sl.length>3?'…':''}</small></span><span class="spam">${rm(sm,2)}</span><span></span></div>`}
+  h+=ro?`<div class="spfoot"><span class="sp1"></span>Budget ${rm(x.b)}</div>`:`<div class="spfoot"><button class="spadd" data-spadd="${esc(x.c)}">+ Add item</button><span class="sp1"></span>Budget ${HIDE?MASK:`<input class="spin spbud" inputmode="decimal" value="${x.b||''}" placeholder="0" data-spb="${esc(x.c)}" aria-label="Budget for ${esc(x.c)}">`}</div>`;
+  h+='</div>'}
+ return h+'</div>'}
+function pagePlan(){if(!SP.loaded&&!SPLOADING)setTimeout(spLoad,0);
+ const rows=spModel(),T=k=>rows.reduce((a,x)=>a+x[k],0),past=spPast(),started=SPM<=CUR;
+ const tb=T('b'),ts=T('s'),tr=T('r'),tp=T('p'),tm=T('m'),plan=ts+tr+tp+(SPMB?tm:0),left=Math.round(tb-plan),sc=Math.max(tb,ts+tr+tp+tm,1),W=v=>v/sc*100;
+ const bi=spBud(SPM),bms=[];{let x=CUR;for(let i=0;i<12;i++){if(hasBud(x))bms.push(x);x=prevM(x)}}
+ const flex=rows.filter(x=>!x.fixed&&(x.b||x.plan||x.s||x.its.length)),fix=rows.filter(x=>x.fixed&&(x.b||x.plan||x.s)),none=rows.filter(x=>!x.fixed&&!x.b&&!x.plan&&!x.s&&!x.its.length);
+ let cats='';[...new Set(flex.map(x=>x.g))].forEach(g=>{cats+=`<div class="spgrp">${esc(g)}</div>`+flex.filter(x=>x.g===g).map(spCat).join('')});
+ if(none.length&&!past)cats+=`<div class="spgrp">No budget yet · tap to sketch</div><div class="spchips">${none.map(x=>`<button data-spnew="${esc(x.c)}">+ ${esc(x.c)}</button>`).join('')}</div>`;
+ if(fix.length)cats+=`<button class="spsec" data-spfix="1"><b>${SPFIX?'▾':'▸'} Fixed & recurring</b> ${fix.length} categories · rent, bills, insurance<span>${rm(fix.reduce((a,x)=>a+x.plan,0))}</span></button>`+(SPFIX?fix.map(spCat).join(''):'');
+ const over=rows.filter(x=>x.b&&x.left<0).sort((a,b)=>a.left-b.left),roomy=rows.filter(x=>x.b&&x.left>=20&&!x.fixed).sort((a,b)=>b.left-a.left);
+ const heads=over.map(o=>`<div class="sphu w"><span><b>${esc(o.c)}</b> ${rm(-o.left)} over</span><small>${past?'':SPMB&&o.m>=-o.left?'skip a maybe':SPMB&&o.m?'maybes help':''}</small></div>`).join('')+roomy.slice(0,4).map(f=>`<div class="sphu g"><span><b>${esc(f.c)}</b> ${rm(f.left)} left</span></div>`).join('');
+ const top=(SP.items[SPM]||[]).filter(i=>+i.a&&!i.done).sort((a,b)=>b.a-a.a).slice(0,6);
+ const lg=(c,l,v)=>`<div><i class="${c}"></i>${l}<b>${rm(v)}</b></div>`;
+ return `<div class="card spsum"><div class="spsumt"><div class="spbig"><small>${past?'Spent in':'Expected for'} ${mLabel(SPM)}${!past&&SPMB&&tm?' · incl. maybes':''}</small><b>${BIG(plan)}</b><em>of ${rm(tb)} budget</em></div>
+   <div class="spkv">${started?lg('s','Spent',ts):''}${past?'':lg('r','Recurring due',tr)+lg('p','Still to buy',tp)+lg('m','Maybe',tm)}<div>${left>=0?'Still free':'Over budget'}<b class="${left>=0?'spok':'spov'}">${rm(Math.abs(left))}</b></div></div>
+   <span class="sp1"></span>${past?'':`<button class="sptog${SPMB?' on':''}" data-spmbt="1"><span></span>Count maybes</button>`}</div>
+   <div class="spbar big">${plan>tb&&tb?`<span class="spbm" style="left:${W(tb)}%"></span>`:''}<i class="s" style="width:${W(ts)}%"></i><i class="r" style="width:${W(tr)}%"></i><i class="p" style="width:${W(tp)}%"></i>${SPMB?`<i class="m" style="width:${W(tm)}%"></i>`:''}</div>
+   <div class="spmeta">${past?`<span>${mLabel(SPM)} is over · view only</span>`:`<span>Budgets: ${bi.src===SPM?'from '+mLabel(SPM):`copied from ${mLabel(bi.src)} (${mLabel(SPM)} isn’t set yet)`}</span>${bms.length?`<label>Load from <span class="sel"><select id="spSrc">${bms.map(m=>`<option value="${m}"${m===bi.src?' selected':''}>${mLabel(m)}</option>`).join('')}</select></span></label>`:''}`}<span class="sp1"></span><span id="spSt">${spStatTxt()}</span></div></div>
+  <div class="spgrid"><div class="card"><h2>By category</h2><p class="spsub">Expected = spent + recurring still due + what you still plan to buy · <i class="spk s"></i>spent <i class="spk r"></i>recurring due <i class="spk p"></i>to buy · striped = maybe</p>${cats}</div>
+   <div><div class="card"><h2>Heads-up</h2><p class="spsub">Over budget, and where there’s still room</p>${heads||'<p class="spsub">Everything fits.</p>'}</div>
+    <div class="card"><h2>Biggest planned items</h2><p class="spsub">Still to buy</p>${top.length?top.map(i=>`<div class="sptop"><span>${esc(i.t||i.cat)}${i.maybe?' <small>· maybe</small>':''}</span><b>${rm(+i.a)}</b></div>`).join(''):'<p class="spsub">Nothing sketched yet.</p>'}</div>
+    <div class="card"><h2>How it works</h2><p class="spsub" style="line-height:1.55"><b>Expected</b> is what you’ve spent, plus recurring payments still due, plus what you still plan to buy.<br><br>Tap <b>✓</b> when you buy a planned item. It stays, crossed out, and stops counting because the real expense is in Spent. Nothing is ticked for you.<br><br>Budgets here are a sketch copy. Changing them never touches your real budgets. Plans are kept in the Finance Sketches sheet for 2 months back and 3 ahead.</p></div></div></div>`}
+function spFind(id){return (SP.items[SPM]||[]).find(i=>i.id==id)}
+function spStep(d){const ms=spMonths(),i=ms.indexOf(SPM)+d;if(ms[i]){SPM=ms[i];render()}}
+function spCtrls(){const ms=spMonths(),i=ms.indexOf(SPM);return `<button class="btn" onclick="spStep(-1)"${i<=0?' disabled style="opacity:.4"':''}>‹</button>`+sel('spMo',ms.map(m=>[m,mLabel(m)+(m===CUR?' · now':m<CUR?' · past':'')]),SPM,'SPM=this.value;render()')+`<button class="btn" onclick="spStep(1)"${i>=ms.length-1?' disabled style="opacity:.4"':''}>›</button>`}
+function spNewItem(c){spEnsureBud(SPM);const it={id:spId(),cat:c,t:'',a:''};(SP.items[SPM]=SP.items[SPM]||[]).push(it);SPOPEN.add(c);SPFOCUS=it.id;render();const el=document.querySelector(`[data-spe="${it.id}"][data-spf="t"]`);if(el)el.focus()}
+document.addEventListener('click',e=>{if(state.page!=='plan')return;const t=e.target;
+ if(t.closest('[data-spmbt]')){SPMB=!SPMB;render();return}
+ if(t.closest('[data-spfix]')){SPFIX=!SPFIX;render();return}
+ const nw=t.closest('[data-spnew]');if(nw){spNewItem(nw.dataset.spnew);return}
+ const ad=t.closest('[data-spadd]');if(ad){spNewItem(ad.dataset.spadd);return}
+ const dn=t.closest('[data-spdn]');if(dn){const i=spFind(dn.dataset.spdn);if(i){i.done=!i.done;spQueue(SPM);render()}return}
+ const mb=t.closest('[data-spmb]');if(mb){const [id,v]=mb.dataset.spmb.split('|'),i=spFind(id);if(i){i.maybe=v==='1';spQueue(SPM);render()}return}
+ const dl=t.closest('[data-spdel]');if(dl){SP.items[SPM]=(SP.items[SPM]||[]).filter(i=>i.id!=dl.dataset.spdel);spQueue(SPM);render();return}
+ const rw=t.closest('.sprow');if(rw){const k=rw.dataset.spc;SPOPEN.has(k)?SPOPEN.delete(k):SPOPEN.add(k);render()}});
+document.addEventListener('change',e=>{if(state.page!=='plan')return;const t=e.target;
+ if(t.id==='spSrc'){SP.bud[SPM]=spBudFrom(t.value);SP.src[SPM]=t.value;spQueue(SPM);render();return}
+ if(t.dataset.spb){spEnsureBud(SPM);const v=parseFloat(t.value.replace(/[^\d.]/g,''));SP.bud[SPM][t.dataset.spb]=isFinite(v)?v:0;spQueue(SPM);render();return}
+ if(t.dataset.spe){const i=spFind(t.dataset.spe);if(!i)return;if(t.dataset.spf==='a'){const v=parseFloat(t.value.replace(/[^\d.]/g,''));i.a=isFinite(v)?v:''}else i.t=t.value;spQueue(SPM);setTimeout(()=>{const a=document.activeElement;if(!(a&&a.dataset&&a.dataset.spe))render()},30)}});
+document.addEventListener('keydown',e=>{if(state.page!=='plan'||e.key!=='Enter')return;const t=e.target;if(!t.dataset||!t.dataset.spe)return;e.preventDefault();const i=spFind(t.dataset.spe);if(!i)return;
+ if(t.dataset.spf==='t'){i.t=t.value;spQueue(SPM);const a=document.querySelector(`[data-spe="${i.id}"][data-spf="a"]`);if(a)a.focus()}
+ else{const v=parseFloat(t.value.replace(/[^\d.]/g,''));i.a=isFinite(v)?v:'';spQueue(SPM);spNewItem(i.cat)}});
+document.addEventListener('focusout',e=>{if(state.page!=='plan')return;const t=e.target;if(!t.dataset||!t.dataset.spe)return;setTimeout(()=>{const a=document.activeElement;if(a&&a.dataset&&a.dataset.spe===t.dataset.spe)return;const i=spFind(t.dataset.spe);if(i&&!String(i.t).trim()&&!i.a){SP.items[SPM]=SP.items[SPM].filter(x=>x!==i);spSaveLocal()}if(!(a&&a.dataset&&a.dataset.spe))render()},60)});
+
 const META={
  dash:['Dashboard',()=>`Your ${state.year} at a glance`,()=>yearPicker()],
  review:['Monthly Overview',()=>`Close out ${mLabel(state.reviewMonth)}: check spending, add income, plan next month`,()=>monthPicker('reviewMonth')],
@@ -1162,8 +1295,9 @@ const META={
  tx:['Transactions',()=>txRange()?txRangeLabel():mLabel(state.month),()=>txRange()?'':monthPicker('month')],
  nw:['Net Worth',()=>'Quarterly snapshots, 2020 onwards',()=>{const q=nwAddQ();return q?`<button class="btn pri" onclick="nwOpen('${q}')">Add ${q}</button>`:''}],
  cmp:['Compare',()=>'Spending side by side, by category',()=>''],
- set:['Settings',()=>'Categories, wallets and income types',()=>'']};
-const BODY={nw:pageNW,dash:pageDash,review:pageReview,budget:pageBudget,income:pageIncome,tx:pageTx,cmp:pageCmp,set:pageSet};
+ set:['Settings',()=>'Categories, wallets and income types',()=>''],
+ plan:['Spend Plan',()=>`Sketch ${mLabel(SPM)} before you spend it · beta`,()=>spCtrls()]};
+const BODY={plan:pagePlan,nw:pageNW,dash:pageDash,review:pageReview,budget:pageBudget,income:pageIncome,tx:pageTx,cmp:pageCmp,set:pageSet};
 let THEME=(()=>{try{return localStorage.getItem('ft-theme')}catch(e){return null}})()||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
 document.documentElement.dataset.theme=THEME;
 function toggleTheme(){THEME=THEME==='dark'?'light':'dark';document.documentElement.dataset.theme=THEME;try{localStorage.setItem('ft-theme',THEME)}catch(e){}render()}
@@ -1254,7 +1388,7 @@ function buildData(R){
   R.income.forEach(r=>{const k=mi[r[0]],t=types.indexOf(r[2]);if(k!=null&&t>=0)inc[k][t]+=r[1]});
   const incPlan={};R.plan.forEach(r=>{const t=types.indexOf(r[2]);if(t<0)return;(incPlan[r[0]]=incPlan[r[0]]||z(types.length))[t]+=r[1]});
   const dm={};R.defaults.forEach(r=>{const t=types.indexOf(r[2]);if(t<0)return;const x=dm[r[0]]||(dm[r[0]]={from:r[0],v:z(types.length),note:r[3]});x.v[t]+=r[1]});
-  const D={months,cats,exp,bud,budX,incTypes:types,inc,wallets,tx,counts,incPlan,incDefault:Object.values(dm).sort((a,b)=>a.from<b.from?-1:1),today:R.today,sheetUrl:R.sheetUrl};
+  const D={rec:(R.recurring||[]).filter(r=>r[6]).map(r=>[r[0],r[1],Math.abs(r[2]),r[3],r[4],r[5]]),months,cats,exp,bud,budX,incTypes:types,inc,wallets,tx,counts,incPlan,incDefault:Object.values(dm).sort((a,b)=>a.from<b.from?-1:1),today:R.today,sheetUrl:R.sheetUrl};
   const items=R.nwItems.slice().sort((a,b)=>a[4]-b[4]).map(x=>[x[0],x[1],/^liab/i.test(x[2])?'L':'A',x[3]]);
   const ii={};items.forEach((x,i)=>ii[x[0]]=i);
   const sm={};R.nw.forEach(r=>{if(ii[r[2]]==null){ii[r[2]]=items.length;items.push([r[2],'Investments','A',true])}
@@ -1275,14 +1409,23 @@ function applyFresh(){let last=0;try{last=+sessionStorage.getItem('fin-qr')||0}c
  const go=()=>{try{sessionStorage.setItem('fin-qr',Date.now());sessionStorage.setItem('fin-pos',JSON.stringify({s:state,y:scrollY}))}catch(e){}location.reload()};if(!busy_()){go();return}showBar();const t=setInterval(()=>{if(!busy_()){clearInterval(t);go()}},1500)}
 function showBar(){if(document.getElementById('upd'))return;const b=document.createElement('button');b.id='upd';b.textContent='Updated \u00b7 Refresh';b.onclick=()=>location.reload();document.body.appendChild(b)}
 function liveSave(p,ok){p.then(()=>{toast(ok);window.__touch&&window.__touch()}).catch(e=>toast('Couldn\u2019t save: '+e.message))}
+function syncShow(){const el=document.getElementById('syncLine');if(!el)return;let o={};try{o=JSON.parse(localStorage.getItem('fin-trk-sync')||'{}')}catch(e){}
+ const t=x=>{const d=new Date(x),n=new Date();return (d.toDateString()===n.toDateString()?'today ':d.getDate()+' '+d.toLocaleString('en',{month:'short'})+' ')+d.toLocaleTimeString('en',{hour:'numeric',minute:'2-digit'})};
+ if(o.err&&(!o.t||o.et>o.t)){el.style.color='#f08ca5';el.textContent='Couldn\u2019t sync '+t(o.et)+' \u00b7 '+o.err}else{el.style.color='';el.textContent=o.t?'Last synced '+t(o.t):''}}
+function syncOK(){try{localStorage.setItem('fin-trk-sync',JSON.stringify({t:Date.now()}))}catch(e){}syncShow()}
+function syncErr(e){if(window.__unloading||document.hidden)return;try{const o=JSON.parse(localStorage.getItem('fin-trk-sync')||'{}');o.err=String(e&&e.message||e).slice(0,140);o.et=Date.now();localStorage.setItem('fin-trk-sync',JSON.stringify(o))}catch(x){}syncShow();if(!/^auth:/.test(String(e&&e.message))&&!document.getElementById('upd')){const b=document.createElement('button');b.id='upd';b.textContent='Couldn\u2019t sync \u00b7 Retry';b.onclick=()=>hardRefresh();document.body.appendChild(b)}}
+async function hardRefresh(){if(window.__hr)return;window.__hr=1;const el=document.getElementById('syncLine');if(el){el.style.color='';el.textContent='Getting the latest from the Sheet\u2026'}
+ try{await window.__hardRefresh();try{sessionStorage.setItem('fin-pos',JSON.stringify({s:typeof state!=='undefined'?state:{},y:scrollY}))}catch(e){}location.reload()}catch(e){window.__hr=0;if(window.__unloading)return;syncErr(e);alert('Couldn\u2019t reach the Sheet: '+(e&&e.message||e)+'\n\nCheck your connection and try again.')}}
+setInterval(syncShow,30000);setTimeout(syncShow,0);
 (async function boot(){
   try{document.documentElement.dataset.theme=localStorage.getItem('ft-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}
   const KEY='fin-trk-cache',ld=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}},sv=R=>{try{localStorage.setItem(KEY,JSON.stringify(R))}catch(e){}};
   const start=R=>{const {D,NW}=buildData(R);window.__D=D;window.__NW=NW;const l=document.getElementById('loading');if(l)l.remove();const s=document.createElement('script');s.textContent=document.getElementById('app').textContent;document.body.appendChild(s)};
   let _tt;window.__touch=()=>{clearTimeout(_tt);_tt=setTimeout(()=>api('all').then(sv).catch(()=>{}),1500)};
   const c=ld();
-  if(c){start(c);try{const R=await api('all');const a=JSON.stringify(R.expenses)+JSON.stringify([R.income,R.plan,R.defaults,R.budgets,R.nw,R.categories]),b=JSON.stringify(c.expenses)+JSON.stringify([c.income,c.plan,c.defaults,c.budgets,c.nw,c.categories]);if(a!==b){sv(R);applyFresh()}}catch(e){console.warn(e)}return}
-  try{const R=await api('all');start(R);sv(R)}
+  window.__hardRefresh=async()=>{const R=await api('all');sv(R);syncOK()};
+  if(c){start(c);try{const R=await api('all');syncOK();const a=JSON.stringify(R.expenses)+JSON.stringify([R.income,R.plan,R.defaults,R.budgets,R.nw,R.categories]),b=JSON.stringify(c.expenses)+JSON.stringify([c.income,c.plan,c.defaults,c.budgets,c.nw,c.categories]);if(a!==b){sv(R);applyFresh()}}catch(e){console.warn(e);syncErr(e)}return}
+  try{const R=await api('all');start(R);sv(R);syncOK()}
   catch(e){const l=document.getElementById('loading');if(l)l.innerHTML=`<div><b>Couldn\u2019t load your data</b><p>${String(e.message).replace(/</g,'&lt;')}</p><button class="btn" onclick="location.reload()">Try again</button></div>`}
 })();
 
