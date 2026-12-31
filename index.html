@@ -787,7 +787,7 @@ function sectionTable(title,idx,s){
   <tr class="tot"><td>Total ${title.toLowerCase()}</td><td>${fmt(TB)}</td><td>${fmt(TA)}</td><td></td><td class="${TB-TA<0?'neg':''}">${fmt(TB-TA)}</td></tr></table></div>`;
 }
 function incomeTable(s){
-  const v=incOf(s),T=D.incTypes;const sal=[0,1,2,3,4,5,6,7],oth=[8,9,10,11,12];
+  const v=incOf(s),T=D.incTypes;const sal=[0,1,2,3,4,5,13,6,7],oth=[8,9,10,11,12];
   const r=(i)=>`<tr class="cat"><td>${T[i]}</td><td>${v[i]?fmt(v[i],2):'–'}</td></tr>`;
   return `<div class="card"><div class="secttl">Income</div><div class="grid g2 top-a"><table class="lt"><tr><th>Salary</th><th>${fmt(sumIdx(v,sal),2)}</th></tr>${sal.map(r).join('')}</table>
   <table class="lt"><tr><th>Other income</th><th>${fmt(sumIdx(v,oth),2)}</th></tr>${oth.filter(i=>v[i]).map(r).join('')||'<tr class="cat"><td style="color:var(--faint)">None this month</td><td></td></tr>'}
@@ -828,7 +828,7 @@ function pageReview(){
   const live=s===CUR,dayN=TODAY.getDate(),dim=new Date(+s.slice(0,4),+s.slice(5),0).getDate();
   const peN=live?(()=>{const a=D.cats.map(()=>0);D.tx.forEach(t=>{if(t[0].slice(0,7)===p&&+t[0].slice(8)<=dayN)a[t[3]]+=t[1]});return a})():pe;
   const moves=D.cats.map((c,i)=>({c:c[0],g:c[1],d:ex[i]-peN[i]})).filter(x=>Math.abs(x.d)>=20).sort((x,y)=>Math.abs(y.d)-Math.abs(x.d)).slice(0,4);
-  const v=incOf(s),gross=sum([0,1,2,3].map(i=>v[i])),epf=-v[4],sx=-(v[5]+v[6]),pcb=-v[7],take=sum([0,1,2,3,4,5,6,7].map(i=>v[i])),oth=sum([8,9,10,11,12].map(i=>v[i]));
+  const v=incOf(s),gross=sum([0,1,2,3].map(i=>v[i])),epf=-v[4],sx=-(v[5]+v[6]+(v[13]||0)),pcb=-v[7],take=sum([0,1,2,3,4,5,13,6,7].map(i=>v[i])),oth=sum([8,9,10,11,12].map(i=>v[i]));
   const seg=[['Take-home',take,'var(--inc)'],['EPF',epf,'var(--ess)'],['Tax (PCB)',pcb,'var(--exp)'],['SOCSO & EIS',sx,'var(--dis)']].filter(x=>x[1]>0);
   const chip=(done,num,label,sub,btn)=>`<div class="chip2 ${done?'done':''}"><span class="n">✓</span><div><b>${label}</b><small>${sub}</small></div>${btn}</div>`;
   const qEndM=+s.slice(5)%3===0,qOf=`${s.slice(0,4)} Q${Math.ceil(+s.slice(5)/3)}`,nwOK=NW.snaps.some(x=>x.q===qOf);
@@ -854,7 +854,7 @@ function pageReview(){
   </div>
   <div class="card" style="margin-bottom:22px"><div class="chead"><div><h3>Payslip</h3><div class="hint">${incOK?`Gross ${rm(gross,2)}, and where it went`:'Not entered yet'}</div></div>${incOK?'':`<button class="btn sm pri" onclick="state.incMonth='${s}';go('income')">Add payslip</button>`}</div>
     ${incOK?`<div class="grid g2 top-a"><div><div class="pbar">${seg.map(x=>{const w=x[1]/gross*100;return `<i style="width:${w}%;background:${x[2]}" title="${x[0]} · ${pct(x[1]/gross)}">${w>=8?`<span>${x[0]==='Take-home'?'Take-home':x[0]==='Tax (PCB)'?'Tax':x[0].split(' ')[0]} ${pct(x[1]/gross)}</span>`:w>=5?`<span>${pct(x[1]/gross)}</span>`:''}</i>`}).join('')}</div><table class="ptbl"><tr><th>Earnings</th><th></th><th>% of gross</th></tr>${[0,1,2,3].filter(i=>v[i]).map(i=>`<tr><td>${D.incTypes[i]}</td><td>${fmt(v[i],2)}</td><td>${pct(v[i]/gross)}</td></tr>`).join('')}<tr class="pt"><td>Gross</td><td>${fmt(gross,2)}</td><td>100%</td></tr></table></div>
-    <table class="ptbl"><tr><th>Deductions</th><th></th><th></th></tr>${[[4,'var(--ess)'],[5,'var(--dis)'],[6,'var(--dis)'],[7,'var(--exp)']].filter(([i])=>v[i]).map(([i,c])=>`<tr><td><i style="background:${c}"></i>${D.incTypes[i]}</td><td>${fmt(-v[i],2)}</td><td>${pct(-v[i]/gross)}</td></tr>`).join('')}<tr class="pt"><td><i style="background:var(--inc)"></i>Take-home</td><td>${fmt(take,2)}</td><td>${pct(take/gross)}</td></tr>${oth?`<tr><td>Other income</td><td>${fmt(oth,2)}</td><td>on top</td></tr>`:''}</table></div>`:''}
+    <table class="ptbl"><tr><th>Deductions</th><th></th><th></th></tr>${[[4,'var(--ess)'],[5,'var(--dis)'],[13,'var(--dis)'],[6,'var(--dis)'],[7,'var(--exp)']].filter(([i])=>v[i]).map(([i,c])=>`<tr><td><i style="background:${c}"></i>${D.incTypes[i]}</td><td>${fmt(-v[i],2)}</td><td>${pct(-v[i]/gross)}</td></tr>`).join('')}<tr class="pt"><td><i style="background:var(--inc)"></i>Take-home</td><td>${fmt(take,2)}</td><td>${pct(take/gross)}</td></tr>${oth?`<tr><td>Other income</td><td>${fmt(oth,2)}</td><td>on top</td></tr>`:''}</table></div>`:''}
   </div>
   <div class="sech big"><div><h2>Budget vs actual</h2><span>Spent ${rm(T)} of a ${rm(B)} budget · <b class="${T>B?'bad':'good'}">${B?pct(T/B):'—'}</b></span></div><div class="legend"><span><i style="background:var(--okbar)"></i>Within budget</span><span><i style="background:var(--overbar)"></i>Over budget</span><span><i style="background:var(--tick);width:2px;border-radius:0"></i>Budget</span><span style="color:var(--mute)">▼ left&nbsp;&nbsp;▲ over</span></div></div>
   <div class="sech"><h3>Essentials</h3><span>${rm(sumIdx(ex,ESS))} of ${rm(sumIdx(bd,ESS))}</span></div>
@@ -914,11 +914,11 @@ function pageIncome(){
   if(!state.incMonth||+state.incMonth.slice(0,4)!==y)state.incMonth=y===CURY?CUR:y>CURY?ms[0]:ms[ms.length-1];
   const s=state.incMonth,fut=s>CUR,pl=planOf(s),T=D.incTypes;
   if(!incDraft||incDraft.s!==s){const pv=(pl.v||T.map(()=>0)).slice();incDraft={s,p:pv,a:hasInc(s)?incOf(s).slice():pv.slice(),aPre:!hasInc(s),aT:false,pT:false}}
-  const P=incDraft.p,A=incDraft.a,sal=[0,1,2,3],ded=[4,5,6,7],oth=[8,9,10,11,12];
+  const P=incDraft.p,A=incDraft.a,sal=[0,1,2,3],ded=[4,5,13,6,7],oth=[8,9,10,11,12];
   const done=ms.filter(x=>x<=CUR),yr=T.map((_,i)=>sum(done.map(x=>incOf(x)[i]))),yrPlan=sum(ms.map(planTot));
   const cell=(k,i,neg,dis)=>{const val=(k==='p'?P:A)[i];return `<td><input class="inp ${k==='a'&&incDraft.aPre&&!incDraft.aT?'pre':''}" ${dis?'disabled placeholder="—"':'placeholder="0"'} value="${dis?'':val?(neg?Math.abs(val):val):''}" inputmode="decimal" oninput="incIn('${k}',${i},this,${neg})"></td>`};
   const line=(i,neg)=>`<tr class="cat"><td>${T[i]}${neg?' <span style="color:var(--faint)">(deduction)</span>':''}</td>${cell('p',i,neg,false)}${cell('a',i,neg,fut)}</tr>`;
-  const th=v=>sum([0,1,2,3,4,5,6,7].map(i=>v[i]));
+  const th=v=>sum([0,1,2,3,4,5,13,6,7].map(i=>v[i]));
   const srcTxt=pl.src==='saved'?'Your saved plan':pl.src==='old'?'Planned in your old tracker':pl.src==='default'?`From your default payslip (since ${mLabel(pl.d.from)})`:'No plan yet: set a default payslip in Settings, or type one here';
   const actTxt=fut?'Opens once the month starts':hasInc(s)?'<span class="pill ok">Entered</span>':'<span class="pill miss">Not entered</span> Prefilled from the plan, fix what differs';
   const listV=x=>x>CUR?(hasPlan(x)?`<span class="v pl">Plan ${rm(planTot(x))}</span>`:'<span class="pill miss">Plan</span>'):hasInc(x)?`<span class="v">${rm(incTot(x))}</span>${hasPlan(x)&&Math.abs(incTot(x)-planTot(x))>=1?`<small class="dv ${incTot(x)>=planTot(x)?'good':'bad'}">${incTot(x)>=planTot(x)?'+':'−'}${fmt(Math.abs(incTot(x)-planTot(x)))}</small>`:''}`:hasPlan(x)?`<span class="v pl">Plan ${rm(planTot(x))}</span><span class="pill miss">Add</span>`:'<span class="pill miss">Add</span>';
@@ -943,7 +943,7 @@ function pageIncome(){
 }
 function incDiffTxt(){const d=sum(incDraft.a)-sum(incDraft.p);return Math.abs(d)<0.005?'Actual matches the plan':`Actual is <b class="${d>0?'good':'bad'}">${rm(Math.abs(d),2)} ${d>0?'more':'less'}</b> than planned`}
 function incIn(k,i,el,neg){const n=parseFloat(el.value.replace(/,/g,''))||0;incDraft[k][i]=neg?-n:n;if(k==='a'){incDraft.aT=true;el.classList.remove('pre')}else incDraft.pT=true;
-  const th=v=>sum([0,1,2,3,4,5,6,7].map(x=>v[x])),fut=incDraft.s>CUR,set=(id,t)=>{const e=document.getElementById(id);if(e)e.textContent=t};
+  const th=v=>sum([0,1,2,3,4,5,13,6,7].map(x=>v[x])),fut=incDraft.s>CUR,set=(id,t)=>{const e=document.getElementById(id);if(e)e.textContent=t};
   set('ipth',fmt(th(incDraft.p),2));set('iptt',fmt(sum(incDraft.p),2));if(!fut){set('iath',fmt(th(incDraft.a),2));set('iatt',fmt(sum(incDraft.a),2));document.getElementById('idif').innerHTML=incDiffTxt()}}
 function incSave(){const s=incDraft.s,parts=[];
   incPlanEdits[s]=incDraft.p.slice();parts.push('plan');
@@ -1170,17 +1170,17 @@ let defDraft=null;
 function defCard(){
   const latest=incDefs.slice().sort((a,b)=>a.from<b.from?-1:1).pop();
   if(!defDraft)defDraft={from:nextM(CUR),v:(latest?latest.v:D.incTypes.map(()=>0)).slice()};
-  const v=defDraft.v,T=D.incTypes,th=sum([0,1,2,3,4,5,6,7].map(i=>v[i]));
+  const v=defDraft.v,T=D.incTypes,th=sum([0,1,2,3,4,5,13,6,7].map(i=>v[i]));
   const opts=[];let m=prevM(CUR);for(let k=0;k<14;k++){opts.push([m,mLabel(m)]);m=nextM(m)}
   const f=(i,neg)=>`<div class="dfl"><span>${T[i]}${neg?' <em>(deduction)</em>':''}</span><label class="bin"><span>RM</span><input class="inp" value="${v[i]?(neg?Math.abs(v[i]):v[i]):''}" placeholder="0" inputmode="decimal" oninput="defIn(${i},this,${neg})"></label></div>`;
   const vers=incDefs.slice().sort((a,b)=>a.from<b.from?1:-1);
   return `<div class="card" style="margin-bottom:18px"><div class="chead"><div><h3>Default payslip</h3><div class="hint" style="margin:2px 0 0">Used to plan every month that doesn't have its own plan. When your salary changes, add a new version from the month it starts, so past plans stay as they were.</div></div></div>
-   <div class="dfg"><div><div class="dfh">Salary</div>${[0,1,2,3].map(i=>f(i,false)).join('')}</div><div><div class="dfh">Deductions</div>${[4,5,6,7].map(i=>f(i,true)).join('')}</div>
+   <div class="dfg"><div><div class="dfh">Salary</div>${[0,1,2,3].map(i=>f(i,false)).join('')}</div><div><div class="dfh">Deductions</div>${[4,5,13,6,7].map(i=>f(i,true)).join('')}</div>
    <div class="dfs"><div class="dfh">Save as a version</div><div class="lab" style="font-size:12px;color:var(--mute)">Take-home</div><div class="num" id="dfth" style="font-size:22px;font-weight:700;margin-bottom:12px">${rm(th,2)}</div>
      <div class="lab" style="font-size:12px;color:var(--mute);margin-bottom:4px">Effective from</div>${sel('dff',opts,defDraft.from,'defDraft.from=this.value')}
      <button class="btn pri" style="margin-top:12px;width:100%" onclick="defSave()">Save default</button>
-     <div class="dfh" style="margin-top:18px">Versions</div>${vers.map(x=>`<div class="dfv"><span>From ${mLabel(x.from)}</span><b>${rm(sum([0,1,2,3,4,5,6,7].map(i=>x.v[i])))}</b>${vers.length>1&&x.from>CUR?`<button class="tl" onclick="incDefs=incDefs.filter(d=>d.from!=='${x.from}');liveSave(LIVE.saveDefault('${x.from}',null,true),'Version removed');defDraft=null;render()">Remove</button>`:''}</div>`).join('')}</div></div></div>`}
-function defIn(i,el,neg){const n=parseFloat(el.value.replace(/,/g,''))||0;defDraft.v[i]=neg?-n:n;document.getElementById('dfth').textContent=rm(sum([0,1,2,3,4,5,6,7].map(k=>defDraft.v[k])),2)}
+     <div class="dfh" style="margin-top:18px">Versions</div>${vers.map(x=>`<div class="dfv"><span>From ${mLabel(x.from)}</span><b>${rm(sum([0,1,2,3,4,5,13,6,7].map(i=>x.v[i])))}</b>${vers.length>1&&x.from>CUR?`<button class="tl" onclick="incDefs=incDefs.filter(d=>d.from!=='${x.from}');liveSave(LIVE.saveDefault('${x.from}',null,true),'Version removed');defDraft=null;render()">Remove</button>`:''}</div>`).join('')}</div></div></div>`}
+function defIn(i,el,neg){const n=parseFloat(el.value.replace(/,/g,''))||0;defDraft.v[i]=neg?-n:n;document.getElementById('dfth').textContent=rm(sum([0,1,2,3,4,5,13,6,7].map(k=>defDraft.v[k])),2)}
 function defSave(){const f=defDraft.from;incDefs=incDefs.filter(d=>d.from!==f).concat([{from:f,v:defDraft.v.slice(),note:''}]);liveSave(LIVE.saveDefault(f,defDraft.v),`Default payslip saved from ${mLabel(f)}`);defDraft=null;render()}
 function pageSet(){
   const card=(t,d,items)=>`<div class="card"><h3>${t}</h3><div class="hint">${d}</div>${items}</div>`;
@@ -1366,7 +1366,7 @@ async function signOutAll(){if(!confirm('Sign out on every device? You\u2019ll n
   try{await api('signOutAll',{})}catch(e){alert('Couldn\u2019t sign out everywhere: '+e.message);return}
   AUTH.clear();try{google.accounts.id.disableAutoSelect()}catch(e){}location.reload()}
 
-const INC_ORDER=['Gross Salary','Commissions & Bonuses','Overtime & Other Pay','Other Salary Item','EPF','SOCSO','EIS','PCB (Tax)','Interest & Dividends','Business Income','Trading','Miscellaneous Income','Refund / Rebate'];
+const INC_ORDER=['Gross Salary','Commissions & Bonuses','Overtime & Other Pay','Other Salary Item','EPF','SOCSO','EIS','PCB (Tax)','Interest & Dividends','Business Income','Trading','Miscellaneous Income','Refund / Rebate','SOCSO SKBBK'];
 function buildData(R){
   const ym=s=>s.slice(0,7),addM=(m,n)=>{let y=+m.slice(0,4),k=+m.slice(5)-1+n;y+=Math.floor(k/12);k=((k%12)+12)%12;return `${y}-${String(k+1).padStart(2,'0')}`};
   const now=new Date(),CURm=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
