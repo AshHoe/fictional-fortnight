@@ -695,7 +695,7 @@ function afterReview(){
     if(k==null){tx[0].textContent='Spent';tx[1].textContent='RM '+fmt(tot(s))}else{tx[0].textContent=items[k].name;tx[1].textContent=pct(items[k].val/T)}};
   const pick=k=>{state.dSel=state.dSel===k?null:k;hl()};
   svg.querySelectorAll('path').forEach(p=>{p.style.transition='opacity .2s,transform .2s';p.onclick=e=>{e.stopPropagation();pick(+p.dataset.k)}});
-  L.querySelectorAll('button').forEach(b=>{b.style.transition='opacity .2s';b.onclick=e=>{e.stopPropagation();pick(+b.dataset.k)}});
+  L.querySelectorAll('button').forEach(b=>{b.style.transition='opacity .2s';b.title='See '+items[+b.dataset.k].name+' transactions';b.onclick=e=>{e.stopPropagation();txGo(catIdx(items[+b.dataset.k].name),s)};b.onmouseenter=()=>{state.dSel=+b.dataset.k;hl()};b.onmouseleave=()=>{state.dSel=null;hl()}});
   svg.onclick=()=>{state.dSel=null;hl()};hl();
 }
 /* ---------- pages ---------- */
@@ -816,7 +816,7 @@ function groupCard(g,s){
     const pv=cb?Math.round(Math.abs(ca/cb-1)*100):0;
     const dv=HIDE?'':`${fmt(Math.abs(cb-ca))}<em> · </em>`;
     const p=!cb?'':o?`<span title="RM ${fmt(ca-cb)} (${pv}%) over budget">▲ ${dv}${pv}%</span>`:pv?`<span title="RM ${fmt(cb-ca)} (${pv}%) of budget left">▼ ${dv}${pv}%</span>`:`<span title="On budget">✓</span>`;
-    return `<div class="crow"><span class="sd" style="background:${o?'var(--overbar)':'var(--okbar)'}"></span><span class="cn">${D.cats[i][0]}</span>${cb?`<span class="cp ${o?'bad':''}">${p}</span>`:''}${cb?`<span class="mb"><i style="width:${Math.min(100,ca/cb*100)}%;background:${o?'var(--overbar)':'var(--okbar)'}"></i></span>`:''}<span class="cv ${o?'bad':''}" style="min-width:${aw*0.62}em">${fmt(ca)}</span><small class="cb" style="${cb?`min-width:${bw*0.5}em`:''}">/ ${cb?fmt(cb):'no budget'}</small></div>`}).join('');
+    return `<div class="crow" style="cursor:pointer" title="See ${D.cats[i][0]} transactions" onclick="txGo([${i}],'${s}')"><span class="sd" style="background:${o?'var(--overbar)':'var(--okbar)'}"></span><span class="cn">${D.cats[i][0]}</span>${cb?`<span class="cp ${o?'bad':''}">${p}</span>`:''}${cb?`<span class="mb"><i style="width:${Math.min(100,ca/cb*100)}%;background:${o?'var(--overbar)':'var(--okbar)'}"></i></span>`:''}<span class="cv ${o?'bad':''}" style="min-width:${aw*0.62}em">${fmt(ca)}</span><small class="cb" style="${cb?`min-width:${bw*0.5}em`:''}">/ ${cb?fmt(cb):'no budget'}</small></div>`}).join('');
   return `<div class="gcard"><div class="gh"><span class="gi" style="background:${col}">${gIcon(g)}</span><div class="gt"><b>${g}</b><small>${status}</small></div><div class="gv"><b>${rm(a)}</b><small>of ${b?rm(b):'no budget'}</small></div></div>
    <div class="gbar"><i style="width:${Math.min(100,a/mx*100)}%;background:${over?'var(--overbar)':'var(--okbar)'}"></i>${b?`<u style="left:${b/mx*100}%"></u>`:''}</div>
    <div class="gcats">${cats}</div></div>`;
@@ -847,9 +847,9 @@ function pageReview(){
   <div class="grid g21" style="margin-bottom:18px">
     <div class="card"><h3>Where it went</h3><div class="hint">${mLabel(s)}, by group</div><div class="dwrap"><div id="r1"></div><div class="dl dl2" id="r1l"></div></div></div>
     <div class="card"><h3>Worth a look</h3><div class="hint">${live?`Month in progress (day ${dayN} of ${dim}). Changes compare with ${MN[+p.slice(5)-1]} 1–${dayN}, not the whole month.`:`Over budget, and the biggest moves since ${MN[+p.slice(5)-1]}`}</div>
-      ${over.length?over.slice(0,4).map(o=>`<div class="att"><span class="gi sm" style="background:${GFIX[o.g]}">${gIcon(o.g,14)}</span><div><b>${o.c}</b><small>${o.b?`${pct(o.a/o.b)} of budget`:'No budget set'}</small></div><span class="bad">+RM ${fmt(o.a-o.b)}</span></div>`).join(''):'<div class="att"><div><b>Everything is within budget</b></div></div>'}
+      ${over.length?over.slice(0,4).map(o=>`<div class="att" style="cursor:pointer" title="See ${o.c} transactions" onclick="txGo([${D.cats.findIndex(x=>x[0]===o.c)}],'${s}')"><span class="gi sm" style="background:${GFIX[o.g]}">${gIcon(o.g,14)}</span><div><b>${o.c}</b><small>${o.b?`${pct(o.a/o.b)} of budget`:'No budget set'}</small></div><span class="bad">+RM ${fmt(o.a-o.b)}</span></div>`).join(''):'<div class="att"><div><b>Everything is within budget</b></div></div>'}
       <div class="att-h">Biggest changes vs ${MN[+p.slice(5)-1]}${live?` (same point in the month)`:''}</div>
-      ${moves.map(m=>`<div class="att"><span class="gi sm" style="background:${GFIX[m.g]}">${gIcon(m.g,14)}</span><div><b>${m.c}</b><small>${m.g}</small></div><span class="${m.d>0?'bad':'good'}">${m.d>0?'<i class="ar">▲</i>':'<i class="ar">▼</i>'} RM ${fmt(Math.abs(m.d))}</span></div>`).join('')||'<div class="att"><small>No big changes</small></div>'}
+      ${moves.map(m=>`<div class="att" style="cursor:pointer" title="See ${m.c} transactions" onclick="txGo([${D.cats.findIndex(x=>x[0]===m.c)}],'${s}')"><span class="gi sm" style="background:${GFIX[m.g]}">${gIcon(m.g,14)}</span><div><b>${m.c}</b><small>${m.g}</small></div><span class="${m.d>0?'bad':'good'}">${m.d>0?'<i class="ar">▲</i>':'<i class="ar">▼</i>'} RM ${fmt(Math.abs(m.d))}</span></div>`).join('')||'<div class="att"><small>No big changes</small></div>'}
     </div>
   </div>
   <div class="card" style="margin-bottom:22px"><div class="chead"><div><h3>Payslip</h3><div class="hint">${incOK?`Gross ${rm(gross,2)}, and where it went`:'Not entered yet'}</div></div>${incOK?'':`<button class="btn sm pri" onclick="state.incMonth='${s}';go('income')">Add payslip</button>`}</div>
