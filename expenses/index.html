@@ -683,7 +683,7 @@ let _bt;function saveBud(m){clearTimeout(_bt);_bt=setTimeout(()=>{const items={}
  api('saveBudget',{month:m,items}).then(()=>{toast('Budget saved');window.__touch&&window.__touch()}).catch(er=>toast('Couldn’t save: '+er.message))},700)}
 const bucketOf=c=>BUCKETS.find(b=>b.cats.includes(c));
 const btile=b=>tile(b.cats[0]||'Miscellaneous');
-let bm='2026-12',bEdit=false;
+let bm=TODAY.slice(0,7),bEdit=false;
 const shiftM=(m,o)=>{const d=new Date(m+'-01T00:00');d.setMonth(d.getMonth()+o);return d.getFullYear()+'-'+p2(d.getMonth()+1)};
 const COL={ok:'var(--ok)',warn:'var(--warn)',over:'var(--over)'};
 let showHid=false;
