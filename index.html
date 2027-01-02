@@ -109,6 +109,7 @@ main{flex:1;min-width:0;padding:26px 34px 60px}
 .btn:hover{border-color:#cfcfca}
 .btn.pri{background:var(--ink);border-color:var(--ink);color:#fff}
 .btn.sm{padding:5px 10px;font-size:12.5px}
+.tx2 td.txd{white-space:nowrap;color:var(--mute);font-size:13px}.tx2 th.txd{width:90px}.tx2 .thb{font:inherit;color:inherit;text-transform:inherit;letter-spacing:inherit;background:none;border:0;padding:0;cursor:pointer}.tx2 .thb:hover{color:var(--ink)}
 .seg{display:inline-flex;background:#e9e9e6;border-radius:8px;padding:3px}
 .seg button{border:0;background:none;padding:6px 12px;border-radius:6px;cursor:pointer;font-weight:500;color:var(--mute)}
 .seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
@@ -1044,22 +1045,24 @@ function pageTx(){
   const s=state.month,lo=D.tx[D.tx.length-1][0].slice(0,7),f=state.txF,any=f.cat.length+f.lab.length+f.wal.length;
   const rg=txRange(),single=!rg;
   const rows=D.tx.filter(t=>(single?t[0].slice(0,7)===s:(!rg[0]||t[0]>=rg[0])&&(!rg[1]||t[0]<=rg[1]))&&txMatch(t));
+  const byAmt=state.txSort==='amt';if(byAmt)rows.sort((a,b)=>b[1]-a[1]||(a[0]<b[0]?1:-1));
   const lim=state.txLim||300,shown=rows.slice(0,lim);
   const days={};shown.forEach(t=>(days[t[0]]=days[t[0]]||[]).push(t));
   const mTot={};if(!single)rows.forEach(t=>{const m=t[0].slice(0,7);mTot[m]=mTot[m]||[0,0];mTot[m][0]+=t[1];mTot[m][1]++});let lastM='';
   const DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
   const dayHead=d=>{const dt=new Date(d+'T00:00'),tdy=new Date();const diff=Math.round((new Date(tdy.toDateString())-dt)/864e5);
     return diff===0?'Today':diff===1?'Yesterday':`${DN[dt.getDay()]}, ${dt.getDate()} ${MS[dt.getMonth()]}`};
-  const body=Object.keys(days).sort().reverse().map(d=>{const L=days[d],mm=d.slice(0,7),mh=!single&&mm!==lastM?(lastM=mm,`<tr class="mh"><td colspan="2"><b>${mLabel(mm)}</b><span>${mTot[mm][1]} ${mTot[mm][1]>1?'items':'item'}</span></td><td class="r">${rm(mTot[mm][0],2)}</td><td></td></tr>`):'';
+  const trow=t=>{const g=D.cats[t[3]][1],labs=t[2]?t[2].split(','):[];const dd=new Date(t[0]+'T00:00');
+      return `<tr class="tr"><td><div class="tt"><span class="gi" title="${esc(D.cats[t[3]][0])}" style="background:${GFIX[g]};width:34px;height:34px;border-radius:50%">${cIcon(t[3])}</span><div><b>${labs.length?labs.map(esc).join(' · '):'<i style="color:var(--faint)">No label</i>'}</b><small>${D.cats[t[3]][0]}${t[5]?` <span style="opacity:.5">·</span> ${esc(t[5])}`:''}</small></div></div></td>${byAmt?`<td class="txd">${dd.getDate()} ${MS[dd.getMonth()]}${single?'':' '+dd.getFullYear()}</td>`:''}<td class="hm"><span class="wc">${wLogo(D.wallets[t[4]],22)}<span class="hs">${esc(D.wallets[t[4]]||'—')}</span></span></td><td class="r am">${rm(t[1],2)}</td><td class="r"><button class="kb" title="Edit">⋮</button></td></tr>`};
+  const body=byAmt?shown.map(trow).join(''):Object.keys(days).sort().reverse().map(d=>{const L=days[d],mm=d.slice(0,7),mh=!single&&mm!==lastM?(lastM=mm,`<tr class="mh"><td colspan="2"><b>${mLabel(mm)}</b><span>${mTot[mm][1]} ${mTot[mm][1]>1?'items':'item'}</span></td><td class="r">${rm(mTot[mm][0],2)}</td><td></td></tr>`):'';
     return mh+`<tr class="dh"><td colspan="2"><b>${dayHead(d)}</b><span>${L.length} ${L.length>1?'items':'item'}</span></td><td class="r">${rm(sum(L.map(t=>t[1])),2)}</td><td></td></tr>`+
-    L.map(t=>{const g=D.cats[t[3]][1],labs=t[2]?t[2].split(','):[];
-      return `<tr class="tr"><td><div class="tt"><span class="gi" title="${esc(D.cats[t[3]][0])}" style="background:${GFIX[g]};width:34px;height:34px;border-radius:50%">${cIcon(t[3])}</span><div><b>${labs.length?labs.map(esc).join(' · '):'<i style="color:var(--faint)">No label</i>'}</b><small>${D.cats[t[3]][0]}${t[5]?` <span style="opacity:.5">·</span> ${esc(t[5])}`:''}</small></div></div></td><td class="hm"><span class="wc">${wLogo(D.wallets[t[4]],22)}<span class="hs">${esc(D.wallets[t[4]]||'—')}</span></span></td><td class="r am">${rm(t[1],2)}</td><td class="r"><button class="kb" title="Edit">⋮</button></td></tr>`}).join('')}).join('');
+    L.map(trow).join('')}).join('');
   const chips=any?`<div class="fchips">${[['cat',v=>D.cats[v][0]],['lab',v=>v],['wal',v=>D.wallets[v]]].flatMap(([k,nm])=>f[k].map(v=>`<span class="fc">${esc(nm(v))}<button onclick="state.txF.${k}=state.txF.${k}.filter(x=>x!==${typeof v==='string'?`'${esc(v)}'`:v});render()">×</button></span>`)).join('')}<button class="tl" onclick="state.txF={cat:[],lab:[],wal:[]};render()">Clear all</button></div>`:'';
   return `
   <div class="card txc"><div class="txh"><div><h3 style="margin:0">${rows.length} transactions</h3></div><div class="txt"><span>Total</span><b>${rm(sum(rows.map(r=>r[1])),2)}</b></div></div><div class="toolbar" style="margin-bottom:${any?8:4}px"><div class="sw"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input class="search" placeholder="Search labels, notes…" value="${esc(state.txQ||'')}" oninput="state.txQ=this.value;clearTimeout(window._q);window._q=setTimeout(()=>{render();const i=document.querySelector('.search');i.focus();i.setSelectionRange(i.value.length,i.value.length)},250)">${state.txQ?`<button class="sx" title="Clear search" onclick="state.txQ='';render();document.querySelector('.search').focus()">×</button>`:''}</div>
    <span style="flex:1"></span>${dBtn()}${fBtn('cat')}${fBtn('lab')}${fBtn('wal')}</div>${single&&state.txQ?`<div class="sall">Searching ${mLabel(s)} only · <button class="tl" onclick="state.txD={p:'all'};state.txLim=300;render()">Search all dates</button></div>`:''}${chips}
-  <table class="tx2"><tr class="th"><th>Transaction</th><th class="hm">Wallet</th><th class="r">Amount</th><th style="width:28px"></th></tr>
-  ${body||`<tr><td colspan="4" class="empty">No transactions match${any||state.txQ?' these filters':''}${single?'':' in '+txRangeLabel().toLowerCase()}.</td></tr>`}</table>${rows.length>lim?`<div style="text-align:center;padding:14px"><button class="btn" onclick="state.txLim=(state.txLim||300)+300;render()">Show more (${(rows.length-lim).toLocaleString()} left)</button></div>`:''}</div>`;
+  <table class="tx2"><tr class="th"><th>Transaction</th>${byAmt?'<th class="txd">Date</th>':''}<th class="hm">Wallet</th><th class="r"><button class="thb" title="${byAmt?'Sort by date':'Sort by highest amount'}" onclick="state.txSort=${byAmt?'\'date\'':'\'amt\''};state.txLim=300;render()">Amount ${byAmt?'↓':'↕'}</button></th><th style="width:28px"></th></tr>
+  ${body||`<tr><td colspan="${byAmt?5:4}" class="empty">No transactions match${any||state.txQ?' these filters':''}${single?'':' in '+txRangeLabel().toLowerCase()}.</td></tr>`}</table>${rows.length>lim?`<div style="text-align:center;padding:14px"><button class="btn" onclick="state.txLim=(state.txLim||300)+300;render()">Show more (${(rows.length-lim).toLocaleString()} left)</button></div>`:''}</div>`;
 }
 function cmpSeg(){const m=state.cmpMode;return `<div class="seg"><button class="${m==='year'?'on':''}" onclick="state.cmpMode='year';render()">Years</button><button class="${m==='month'?'on':''}" onclick="state.cmpMode='month';render()">Months</button><button class="${m==='yv'?'on':''}" onclick="state.cmpMode='yv';render()">Year by category</button><button class="${m==='gm'?'on':''}" onclick="state.cmpMode='gm';render()">Group by month</button></div>`}
 function pageCmp(){
